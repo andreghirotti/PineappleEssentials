@@ -24,7 +24,7 @@ public class ComandosCommand implements CommandExecutor {
                     + ChatColor.YELLOW + ChatColor.BOLD + "EM BREVE!");
 
             if (p.hasPermission("pineapple.leafdecay")) {
-                p.sendMessage(ChatColor.AQUA + "➤ " + ChatColor.BOLD + "/leafdecay " + ChatColor.RESET + ChatColor.WHITE + "- Altera a velocidade do decaimento das folhas."
+                p.sendMessage(ChatColor.AQUA + "➤ " + ChatColor.BOLD + "/leafdecay " + ChatColor.RESET + ChatColor.WHITE + "- Altera a velocidade do decaimento das folhas. "
                         + ChatColor.RED + ChatColor.BOLD + "(OP)");
             }
 

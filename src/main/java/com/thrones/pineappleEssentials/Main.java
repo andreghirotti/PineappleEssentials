@@ -16,12 +16,15 @@ public final class Main extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         System.out.println("PINEAPPLE ESSENTIALS HAS SUCCESSFULLY STARTED");
+        saveDefaultConfig();
         // Plugin startup logic
-        Bukkit.getPluginManager().registerEvents(new com.thrones.pineappleEssentials.EventHandler(), this);
+        Bukkit.getPluginManager().registerEvents(new com.thrones.pineappleEssentials.EventHandler(this), this);
         getCommand("kit").setExecutor(new KitCommand());
         getCommand("comandos").setExecutor(new ComandosCommand());
         getCommand("mortes").setExecutor(new DeathsCommand());
         getCommand("diamante").setExecutor(new DiamondCommand());
+        getCommand("leafdecay").setExecutor(new LeafDecayCommand(this));
+
 
     }
 

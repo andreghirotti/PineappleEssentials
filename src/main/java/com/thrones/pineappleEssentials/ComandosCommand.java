@@ -22,6 +22,12 @@ public class ComandosCommand implements CommandExecutor {
                     + ChatColor.RED + ChatColor.BOLD + "(1x por dia)");
             p.sendMessage(ChatColor.AQUA + "➤ " + ChatColor.BOLD + "/loja " + ChatColor.RESET + ChatColor.WHITE + "- "
                     + ChatColor.YELLOW + ChatColor.BOLD + "EM BREVE!");
+
+            if (p.hasPermission("pineapple.leafdecay")) {
+                p.sendMessage(ChatColor.AQUA + "➤ " + ChatColor.BOLD + "/leafdecay " + ChatColor.RESET + ChatColor.WHITE + "- Altera a velocidade do decaimento das folhas."
+                        + ChatColor.RED + ChatColor.BOLD + "(OP)");
+            }
+
             p.sendMessage(ChatColor.GRAY+"-----------------------------------------------------");
         }
         return false;

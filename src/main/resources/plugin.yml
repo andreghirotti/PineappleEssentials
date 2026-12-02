@@ -14,4 +14,11 @@ commands:
     description: Lista de quantas vezes os jogadores já morreram
   diamante:
     description: Utilize para receber um diamante
-
+  leafdecay:
+    description: Ativa ou desativa o decaimento de folhas
+    usage: /leafdecay <insta|rapido|normal|off>
+    permission: pineapple.leafdecay
+permissions:
+  pineapple.leafdecay:
+    description: Permite controlar o decaimento de folhas
+    default: op

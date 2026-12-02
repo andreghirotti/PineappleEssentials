@@ -20,7 +20,6 @@ public class DeathsCommand implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
 
         if (sender instanceof Player) {
-
         // Cria uma lista com jogadores e suas mortes
         List<Map.Entry<String, Integer>> deathList = new ArrayList<>();
 

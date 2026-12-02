@@ -2,8 +2,11 @@ package com.thrones.pineappleEssentials;
 
 import org.bukkit.ChatColor;
 import org.bukkit.Particle;
+import org.bukkit.Tag;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -11,6 +14,13 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import static org.bukkit.Bukkit.getServer;
 
 public class EventHandler implements Listener {
+    private final Main plugin;
+    private final LeafCascade cascade;
+
+    public EventHandler(Main plugin) {
+        this.plugin = plugin;
+        this.cascade = new LeafCascade(plugin);
+    }
 
     @org.bukkit.event.EventHandler
     public void onChat(AsyncPlayerChatEvent e) {
@@ -78,6 +88,30 @@ public class EventHandler implements Listener {
 
         for (Player player : getServer().getOnlinePlayers()){
             player.setPlayerListHeaderFooter(header, footer);
+        }
+    }
+
+    @org.bukkit.event.EventHandler
+    public void onLeafDecay(LeavesDecayEvent e) {
+        String mode = plugin.getConfig().getString("leaf-decay-mode", "normal");
+
+        switch (mode) {
+            case "off" -> e.setCancelled(true);
+            case "fast" -> cascade.start(e.getBlock(), 10L);
+            case "insta" -> cascade.start(e.getBlock(), 2L);
+            default -> { } // normal: deixa o jogo decidir
+        }
+    }
+
+    @org.bukkit.event.EventHandler(ignoreCancelled = true)
+    public void onLogBreak(BlockBreakEvent e) {
+        if (!Tag.LOGS.isTagged(e.getBlock().getType())) return;
+
+        String mode = plugin.getConfig().getString("leaf-decay-mode", "normal");
+        switch (mode) {
+            case "insta" -> cascade.sweep(e.getBlock(), 2L, 15);   // a cada 0,1 s, por ~1,5 s
+            case "rapido" -> cascade.sweep(e.getBlock(), 10L, 6);  // a cada 0,5 s, por ~3 s
+            default -> { }
         }
     }
 

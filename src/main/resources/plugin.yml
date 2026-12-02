@@ -22,3 +22,6 @@ permissions:
   pineapple.leafdecay:
     description: Permite controlar o decaimento de folhas
     default: op
+  pineapple.kit.reset:
+    description: Permite resetar o kit inicial de um jogador
+    default: op
